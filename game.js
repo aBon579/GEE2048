@@ -422,7 +422,6 @@ function renderGallery() {
       img.title = BY_ID[g.id].name + (g.won ? ' · 街舞老师诞生！' : '');
       box.appendChild(img);
       if (g.won) box.appendChild(el('span', 'gallery-crown', '👑'));
-      if (i === 0) box.appendChild(el('span', 'gallery-tag', '上一局'));
       item.appendChild(box);
       item.appendChild(el('span', 'gallery-name', BY_ID[g.id].name));
       ui.gallery.appendChild(item);
@@ -434,11 +433,10 @@ function renderMeta() { renderChain(); renderBest(); }
 function renderAll() { renderTiles(); renderBench(); renderGallery(); renderMeta(); }
 
 /* ---------- 弹层 ---------- */
-// 用 .open 类切换透明度/visibility，避免直接 display 切换在部分设备留下合成残影
-function openModal(sel) { qs(sel).classList.add('open'); }
-function closeModal(sel) { qs(sel).classList.remove('open'); }
-function closeAllModals() { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); }
-function anyModalOpen() { return !!document.querySelector('.modal.open'); }
+function openModal(sel) { qs(sel).hidden = false; }
+function closeModal(sel) { qs(sel).hidden = true; }
+function closeAllModals() { document.querySelectorAll('.modal:not([hidden])').forEach(m => m.hidden = true); }
+function anyModalOpen() { return [...document.querySelectorAll('.modal')].some(m => !m.hidden); }
 
 function showResult(winFlag) {
   const c = winFlag ? BY_ID[TEACHER] : chickenAt(highestK);
@@ -551,7 +549,7 @@ function toggleMode() {
 /* ---------- 事件绑定 ---------- */
 document.addEventListener('click', e => {
   const closer = e.target.closest('[data-close]');
-  if (closer) { closer.closest('.modal').classList.remove('open'); return; }
+  if (closer) { closer.closest('.modal').hidden = true; return; }
 
   const b = e.target.closest('[data-action]');
   if (!b) return;
@@ -565,7 +563,7 @@ document.addEventListener('click', e => {
 });
 // 点弹层背景关闭
 document.querySelectorAll('.modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  m.addEventListener('click', e => { if (e.target === m) m.hidden = true; });
 });
 qs('#result-again').addEventListener('click', () => {
   closeModal('#modal-result');

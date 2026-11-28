@@ -138,13 +138,11 @@ body.mode-mobile  #ui-mobile  { display: block; }
 .gallery-col { display: flex; flex-wrap: wrap; gap: 10px; max-height: 240px; overflow: auto; }
 .gallery-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
 .gallery-item { display: flex; flex-direction: column; align-items: center; flex: none; }
+.gallery-item:first-child .avatar { box-shadow: 0 0 0 3px #ff7fae; }
+.gallery-item:first-child .gallery-name { color: #a33b64; font-weight: 700; }
 .gallery-avatar-box { position: relative; }
 .gallery-avatar-box .avatar { width: 42px; height: 42px; }
-.gallery-crown { position: absolute; top: -9px; right: -7px; font-size: 14px; }
-.gallery-tag {
-  position: absolute; top: -9px; left: -12px;
-  background: #ff7fae; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 8px; white-space: nowrap;
-}
+.gallery-crown { position: absolute; top: -7px; right: -5px; font-size: 13px; }
 .gallery-name { font-size: 11px; color: #8a5a70; margin-top: 3px; white-space: nowrap; }
 .gallery-empty { font-size: 12px; color: #b48ba0; margin: 2px 0 0; }
 
@@ -206,10 +204,8 @@ body.mode-mobile  #ui-mobile  { display: block; }
   position: fixed; inset: 0; z-index: 60; padding: 20px;
   display: flex; align-items: center; justify-content: center;
   background: rgba(90, 45, 70, .5);
-  opacity: 0; visibility: hidden;
-  transition: opacity .22s ease, visibility 0s linear .22s;
 }
-.modal.open { opacity: 1; visibility: visible; transition: opacity .22s ease; }
+.modal[hidden] { display: none; }
 .modal-card {
   background: #fffdfa; border-radius: 18px; padding: 22px;
   max-width: 420px; width: 100%; max-height: 86vh; overflow: auto;

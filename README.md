@@ -18,3 +18,4 @@
 - 改 logo：替换 `pics/GEE2048.jpg` 后运行 `python -I tools/make_logo.py`
 - 改小鸡名字：编辑 `game.js` 顶部的 `CHICKENS` 数组
 - 胜利目标固定是 `id: 'jiewu'`（街舞）；其余小鸡每局随机上场的等级
+- 每次改完 `game.js` / `style.css` 后，把 `index.html` 里引用地址的 `?v=` 版本号加一，避免老访客拿到浏览器缓存的旧文件
