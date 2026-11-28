@@ -228,11 +228,19 @@ function buildHeader(mode) {
     if (title) { b.title = title; b.setAttribute('aria-label', title); }
     return b;
   };
+  // 重置按钮：Lucide rotate-ccw-clock 图标 + 文字
+  const resetBtn = (cls) => {
+    const b = mk('重置', 'reset', cls, '还没输的时候重开一局，本局不计入任何记录');
+    b.classList.add('btn-icon');
+    b.insertAdjacentHTML('afterbegin',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>');
+    return b;
+  };
   if (mode === 'desktop') {
     btns.append(
       mk('玩法', 'help', 'btn btn-ghost'),
       mk('图鉴', 'tuzhen', 'btn btn-ghost'),
-      mk('🔄 重置', 'reset', 'btn btn-ghost', '还没输的时候重开一局，本局不计入任何记录'),
+      resetBtn('btn btn-ghost'),
       mk('新开一局', 'new', 'btn btn-primary'),
       mk('📱 手机版', 'mode', 'btn btn-ghost', '切换到手机版 UI'),
     );
@@ -240,7 +248,7 @@ function buildHeader(mode) {
     btns.append(
       mk('玩法', 'help', 'btn btn-ghost btn-s'),
       mk('图鉴', 'tuzhen', 'btn btn-ghost btn-s'),
-      mk('🔄 重置', 'reset', 'btn btn-ghost btn-s', '还没输的时候重开一局，本局不计入任何记录'),
+      resetBtn('btn btn-ghost btn-s'),
       mk('新开一局', 'new', 'btn btn-primary btn-s'),
       mk('💻 电脑版', 'mode', 'btn btn-ghost btn-s', '切换到电脑版 UI'),
     );

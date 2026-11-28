@@ -44,6 +44,8 @@ body.mode-mobile  #ui-mobile  { display: block; }
 .btn-danger { background: #fff; color: #d64545; box-shadow: 0 1px 4px rgba(180, 80, 120, .18); }
 .btn-danger:hover { background: #fff0f0; }
 .btn-s { padding: 7px 10px; font-size: 13px; }
+.btn-icon { display: inline-flex; align-items: center; gap: 5px; }
+.btn-icon svg { width: 15px; height: 15px; flex: none; }
 
 /* ========== 面板 ========== */
 .panel {
