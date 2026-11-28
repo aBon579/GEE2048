@@ -6,13 +6,24 @@
   <meta name="theme-color" content="#ef6ea0">
   <meta name="description" content="大湾鸡2048：每局随机阵容的小鸡合成游戏，把两只相同的小鸡合在一起，一路合出街舞老师！">
   <title>大湾鸡2048 · 合成街舞老师</title>
-  <link rel="icon" type="image/jpeg" href="assets/jiewu.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- 两套 UI 由 game.js 构建：电脑版（侧边栏+键盘） / 手机版（单列+滑动） -->
   <div id="ui-desktop" class="ui-root"></div>
   <div id="ui-mobile" class="ui-root"></div>
+
+  <!-- 启动页 -->
+  <div id="splash">
+    <div class="splash-inner">
+      <img class="splash-logo" src="assets/logo.png" alt="大湾鸡2048">
+      <p class="splash-tag">每局随机阵容 · 合出街舞老师！</p>
+      <button class="btn btn-primary btn-big" id="splash-start">开始游戏</button>
+      <p class="splash-tip">电脑用方向键 · 手机滑动棋盘</p>
+    </div>
+  </div>
 
   <!-- 结算弹层 -->
   <div class="modal" id="modal-result" hidden>

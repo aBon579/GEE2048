@@ -216,8 +216,11 @@ function buildBoard() {
 function buildHeader(mode) {
   const h = el('header', 'topbar' + (mode === 'mobile' ? ' topbar-m' : ''));
   const logo = el('h1', 'logo');
-  logo.append('大湾鸡');
-  logo.appendChild(el('span', 'logo-2048', '2048'));
+  const logoImg = el('img', 'logo-img');
+  logoImg.src = 'assets/logo.png';
+  logoImg.alt = '大湾鸡2048';
+  logoImg.draggable = false;
+  logo.appendChild(logoImg);
   const btns = el('div', 'topbar-btns');
   const mk = (label, action, cls, title) => {
     const b = el('button', cls, label);
@@ -467,6 +470,15 @@ function renderTuzhen() {
   }
 }
 
+/* ---------- 启动页 ---------- */
+const splashEl = qs('#splash');
+function hideSplash() {
+  if (!splashEl || splashEl.classList.contains('hide')) return;
+  splashEl.classList.add('hide');
+  setTimeout(() => splashEl.remove(), 450);
+}
+qs('#splash-start').addEventListener('click', hideSplash);
+
 /* ---------- 输入 ---------- */
 function bindTouch(wrap) {
   let ts = null;
@@ -486,6 +498,10 @@ function bindTouch(wrap) {
 }
 
 document.addEventListener('keydown', e => {
+  if (splashEl && !splashEl.classList.contains('hide')) { // 启动页：回车/空格也可进入
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideSplash(); }
+    return;
+  }
   if (anyModalOpen()) {
     if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.hidden = true);
     return;

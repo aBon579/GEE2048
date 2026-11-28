@@ -41,12 +41,12 @@ python -m http.server 8123
 ## 目录结构
 
 ```
-index.html   页面骨架（两套 UI 容器 + 弹层）
-style.css    两套界面样式（≥860px 电脑版 / <860px 手机版）
+index.html   页面骨架（启动页 + 两套 UI 容器 + 弹层）
+style.css    两套界面样式（电脑版 / 手机版，由设备自动识别切换）
 game.js      游戏逻辑：2048 核心 + 每局随机阵容 + 图鉴 + 双 UI 渲染
-assets/      13 张小鸡头像（256×256，由 pics/ 原图压缩而来）
-pics/        原始头像素材（本地保留，不发布）
-tools/       图片压缩脚本（本地保留，不发布）
+assets/      13 张小鸡头像 + logo.png/favicon.png（由 pics/ 原图处理而来）
+pics/        原始素材（本地保留，不发布）
+tools/       图片处理脚本（本地保留，不发布）
 ```
 
 ## 更换头像 / 调整
