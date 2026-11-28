@@ -316,6 +316,7 @@ function paintTile(inner, k) {
   img.alt = '';
   img.draggable = false;
   inner.appendChild(img);
+  inner.appendChild(el('span', 'tile-badge', String(2 ** k))); // 本局对应数字角标
 }
 
 function renderTiles() {

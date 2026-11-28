@@ -70,7 +70,7 @@ body.mode-mobile  #ui-mobile  { display: block; }
   transition: transform .12s ease-out;
 }
 .tile-inner {
-  position: absolute; inset: 4px; border-radius: 14px;
+  position: absolute; inset: 4px; border-radius: 14px; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 6px rgba(180, 80, 120, .2);
 }
@@ -78,6 +78,15 @@ body.mode-mobile  #ui-mobile  { display: block; }
   width: 84%; height: 84%; object-fit: cover; border-radius: 50%;
   border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); pointer-events: none;
 }
+/* 右上角斜放角标：显示该小鸡在本局对应的等级数字 */
+.tile-badge {
+  position: absolute; top: 5.5%; right: -23%; width: 72%;
+  padding: 2px 0; transform: rotate(45deg);
+  background: linear-gradient(135deg, #ff85ad, #e9558f);
+  color: #fff; font-size: 11px; font-weight: 800; line-height: 1.2;
+  text-align: center; box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+}
+#ui-mobile .tile-badge { font-size: 10px; }
 .tile-inner.t-teacher {
   background: linear-gradient(145deg, #ffe9a8, #ffc94d) !important;
   box-shadow: 0 0 18px rgba(255, 190, 60, .85);
