@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ef6ea0">
+  <meta name="description" content="大湾鸡2048：每局随机阵容的小鸡合成游戏，把两只相同的小鸡合在一起，一路合出街舞老师！">
+  <title>大湾鸡2048 · 合成街舞老师</title>
+  <link rel="icon" type="image/jpeg" href="assets/jiewu.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 两套 UI 由 game.js 构建：电脑版（侧边栏+键盘） / 手机版（单列+滑动） -->
+  <div id="ui-desktop" class="ui-root"></div>
+  <div id="ui-mobile" class="ui-root"></div>
+
+  <!-- 结算弹层 -->
+  <div class="modal" id="modal-result" hidden>
+    <div class="modal-card result-card">
+      <div class="result-crown" id="result-crown">👑</div>
+      <img class="result-avatar" id="result-avatar" alt="本局最高小鸡">
+      <h2 id="result-title"></h2>
+      <p id="result-name" class="result-name"></p>
+      <p id="result-sub" class="result-sub"></p>
+      <div class="modal-btns">
+        <button class="btn btn-primary" id="result-again">再来一局</button>
+        <button class="btn btn-ghost" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 玩法说明弹层 -->
+  <div class="modal" id="modal-help" hidden>
+    <div class="modal-card">
+      <h2>玩法说明</h2>
+      <ul class="help-list">
+        <li>滑动棋盘或按方向键，两只<b>相同</b>的小鸡会合成下一级</li>
+        <li>每局从 12 只小鸡里<b>随机抽 10 只</b>、随机担任 2～1024 级，看顶部「进化链」就知道谁是谁</li>
+        <li><b>街舞</b>固定是最高级：合成街舞老师就胜利啦！</li>
+        <li>本局得分 = 合成过的最高级小鸡，棋盘上不显示数字，只看小鸡</li>
+        <li>「往局回顾」只保留在本次打开的网页里；「图鉴」记录保存在你自己的浏览器中</li>
+      </ul>
+      <div class="modal-btns">
+        <button class="btn btn-primary" data-close>知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图鉴弹层 -->
+  <div class="modal" id="modal-tuzhen" hidden>
+    <div class="modal-card tuzhen-card">
+      <h2>小鸡图鉴</h2>
+      <p class="tuzhen-stats" id="tuzhen-stats"></p>
+      <div class="tuzhen-grid" id="tuzhen-grid"></div>
+      <div class="modal-btns">
+        <button class="btn btn-danger" id="tuzhen-clear">清空图鉴</button>
+        <button class="btn btn-ghost" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
