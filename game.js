@@ -499,17 +499,25 @@ document.addEventListener('keydown', e => {
   if (dir) { e.preventDefault(); move(dir); }
 });
 
-/* ---------- 版式切换（电脑版/手机版两套 UI） ---------- */
-const mq = window.matchMedia('(max-width: 860px)');
-let modePref = localStorage.getItem(MODE_KEY) || 'auto';
+/* ---------- 版式切换：自动按设备识别，可手动覆盖 ---------- */
+// 电脑浏览器 → 电脑版；手机/平板 → 手机版，与窗口大小无关
+function detectDevice() {
+  if (/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent)) return 'mobile';
+  if (window.matchMedia('(pointer: fine)').matches) return 'desktop'; // 鼠标/触控板为主（含触屏笔记本）
+  if (window.matchMedia('(pointer: coarse)').matches) return 'mobile'; // 手指直接点按（手机/平板）
+  return 'desktop'; // 兜底按电脑处理
+}
 
+let modePref = localStorage.getItem(MODE_KEY) || 'auto'; // auto=跟随设备；desktop/mobile=手动指定
+
+function effectiveMode() { return modePref === 'auto' ? detectDevice() : modePref; }
 function applyMode() {
-  document.body.classList.toggle('force-desktop', modePref === 'desktop');
-  document.body.classList.toggle('force-mobile', modePref === 'mobile');
+  const m = effectiveMode();
+  document.body.classList.toggle('mode-desktop', m === 'desktop');
+  document.body.classList.toggle('mode-mobile', m === 'mobile');
 }
 function toggleMode() {
-  const nowMobile = document.body.classList.contains('force-mobile') || (modePref === 'auto' && mq.matches);
-  modePref = nowMobile ? 'desktop' : 'mobile';
+  modePref = effectiveMode() === 'mobile' ? 'desktop' : 'mobile';
   try { localStorage.setItem(MODE_KEY, modePref); } catch (e) { /* 忽略 */ }
   applyMode();
 }
@@ -542,6 +550,12 @@ qs('#tuzhen-clear').addEventListener('click', () => {
     saveTz();
     renderTuzhen();
   }
+});
+qs('#help-auto').addEventListener('click', () => {
+  modePref = 'auto';
+  try { localStorage.removeItem(MODE_KEY); } catch (e) { /* 忽略 */ }
+  applyMode();
+  qs('#modal-help').hidden = true;
 });
 
 /* ---------- 启动 ---------- */

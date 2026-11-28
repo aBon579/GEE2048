@@ -13,18 +13,13 @@ button { font-family: inherit; }
 img { -webkit-user-drag: none; user-select: none; }
 .board, .chain, .best-body, .bench-body, .gallery-body { user-select: none; }
 
-/* ========== 两套 UI 的切换 ========== */
-#ui-desktop { display: block; }
+/* ========== 两套 UI 的切换（由 body 上的 mode-desktop / mode-mobile 类驱动） ========== */
+#ui-desktop { display: block; min-width: 900px; }
 #ui-mobile  { display: none; }
-@media (max-width: 860px) {
-  #ui-desktop { display: none; }
-  #ui-mobile  { display: block; }
-}
-body.force-desktop #ui-desktop { display: block; }
-body.force-desktop #ui-mobile  { display: none; }
-body.force-desktop { min-width: 900px; overflow-x: auto; }
-body.force-mobile  #ui-desktop { display: none; }
-body.force-mobile  #ui-mobile  { display: block; }
+body.mode-desktop #ui-desktop { display: block; }
+body.mode-desktop #ui-mobile  { display: none; }
+body.mode-mobile  #ui-desktop { display: none; }
+body.mode-mobile  #ui-mobile  { display: block; }
 
 /* ========== 顶栏 ========== */
 .topbar {
