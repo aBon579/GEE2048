@@ -22,11 +22,12 @@
       <p class="splash-tag">每局随机阵容 · 合出街舞老师！</p>
       <button class="btn btn-primary btn-big" id="splash-start">开始游戏</button>
       <p class="splash-tip">电脑用方向键 · 手机滑动棋盘</p>
+      <p class="splash-by">by:阿Bon</p>
     </div>
   </div>
 
   <!-- 结算弹层 -->
-  <div class="modal" id="modal-result" hidden>
+  <div class="modal" id="modal-result">
     <div class="modal-card result-card">
       <div class="result-crown" id="result-crown">👑</div>
       <img class="result-avatar" id="result-avatar" alt="本局最高小鸡">
@@ -41,7 +42,7 @@
   </div>
 
   <!-- 玩法说明弹层 -->
-  <div class="modal" id="modal-help" hidden>
+  <div class="modal" id="modal-help">
     <div class="modal-card">
       <h2>玩法说明</h2>
       <ul class="help-list">
@@ -50,6 +51,7 @@
         <li><b>街舞</b>固定是最高级：合成街舞老师就胜利啦！</li>
         <li>本局得分 = 合成过的最高级小鸡；格子右上角的小角标是它在本局对应的等级数字，方便对照</li>
         <li>「往局回顾」只保留在本次打开的网页里；「图鉴」记录保存在你自己的浏览器中</li>
+        <li>中途不想玩了可用「🔄 重置」直接重开一局，被重置的对局不计入任何记录</li>
       </ul>
       <div class="modal-btns">
         <button class="btn btn-primary" data-close>知道了</button>
@@ -59,7 +61,7 @@
   </div>
 
   <!-- 图鉴弹层 -->
-  <div class="modal" id="modal-tuzhen" hidden>
+  <div class="modal" id="modal-tuzhen">
     <div class="modal-card tuzhen-card">
       <h2>小鸡图鉴</h2>
       <p class="tuzhen-stats" id="tuzhen-stats"></p>

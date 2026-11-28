@@ -232,6 +232,7 @@ function buildHeader(mode) {
     btns.append(
       mk('玩法', 'help', 'btn btn-ghost'),
       mk('图鉴', 'tuzhen', 'btn btn-ghost'),
+      mk('🔄 重置', 'reset', 'btn btn-ghost', '还没输的时候重开一局，本局不计入任何记录'),
       mk('新开一局', 'new', 'btn btn-primary'),
       mk('📱 手机版', 'mode', 'btn btn-ghost', '切换到手机版 UI'),
     );
@@ -239,6 +240,7 @@ function buildHeader(mode) {
     btns.append(
       mk('玩法', 'help', 'btn btn-ghost btn-s'),
       mk('图鉴', 'tuzhen', 'btn btn-ghost btn-s'),
+      mk('🔄 重置', 'reset', 'btn btn-ghost btn-s', '还没输的时候重开一局，本局不计入任何记录'),
       mk('新开一局', 'new', 'btn btn-primary btn-s'),
       mk('💻 电脑版', 'mode', 'btn btn-ghost btn-s', '切换到电脑版 UI'),
     );
@@ -254,6 +256,8 @@ function sidePanel(title, bodyCls) {
   p.appendChild(body);
   return [p, body];
 }
+
+const siteFooter = () => el('footer', 'site-footer', '大湾鸡2048 · by:阿Bon');
 
 function buildDesktop(root) {
   root.appendChild(buildHeader('desktop'));
@@ -271,6 +275,7 @@ function buildDesktop(root) {
   col.append(chain, b.wrap);
   main.append(side, col);
   root.appendChild(main);
+  root.appendChild(siteFooter());
   return { chain, best: bestB, bench: benchB, gallery: galB, layer: b.layer, tileEls: new Map() };
 }
 
@@ -294,6 +299,7 @@ function buildMobile(root) {
 
   main.append(topRow, chain, b.wrap, hint, galP);
   root.appendChild(main);
+  root.appendChild(siteFooter());
   return { chain, best, bench, gallery: gal, layer: b.layer, tileEls: new Map() };
 }
 
@@ -428,8 +434,11 @@ function renderMeta() { renderChain(); renderBest(); }
 function renderAll() { renderTiles(); renderBench(); renderGallery(); renderMeta(); }
 
 /* ---------- 弹层 ---------- */
-function openModal(sel) { qs(sel).hidden = false; }
-function anyModalOpen() { return [...document.querySelectorAll('.modal')].some(m => !m.hidden); }
+// 用 .open 类切换透明度/visibility，避免直接 display 切换在部分设备留下合成残影
+function openModal(sel) { qs(sel).classList.add('open'); }
+function closeModal(sel) { qs(sel).classList.remove('open'); }
+function closeAllModals() { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); }
+function anyModalOpen() { return !!document.querySelector('.modal.open'); }
 
 function showResult(winFlag) {
   const c = winFlag ? BY_ID[TEACHER] : chickenAt(highestK);
@@ -504,7 +513,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (anyModalOpen()) {
-    if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.hidden = true);
+    if (e.key === 'Escape') closeAllModals();
     return;
   }
   const map = {
@@ -542,12 +551,13 @@ function toggleMode() {
 /* ---------- 事件绑定 ---------- */
 document.addEventListener('click', e => {
   const closer = e.target.closest('[data-close]');
-  if (closer) { closer.closest('.modal').hidden = true; return; }
+  if (closer) { closer.closest('.modal').classList.remove('open'); return; }
 
   const b = e.target.closest('[data-action]');
   if (!b) return;
   switch (b.dataset.action) {
     case 'new': newGame(); break;
+    case 'reset': newGame(true); break; // 重置：不确认、不做任何记录
     case 'help': openModal('#modal-help'); break;
     case 'tuzhen': renderTuzhen(); openModal('#modal-tuzhen'); break;
     case 'mode': toggleMode(); break;
@@ -555,10 +565,10 @@ document.addEventListener('click', e => {
 });
 // 点弹层背景关闭
 document.querySelectorAll('.modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) m.hidden = true; });
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
 });
 qs('#result-again').addEventListener('click', () => {
-  qs('#modal-result').hidden = true;
+  closeModal('#modal-result');
   newGame(true);
 });
 qs('#tuzhen-clear').addEventListener('click', () => {
@@ -572,7 +582,7 @@ qs('#help-auto').addEventListener('click', () => {
   modePref = 'auto';
   try { localStorage.removeItem(MODE_KEY); } catch (e) { /* 忽略 */ }
   applyMode();
-  qs('#modal-help').hidden = true;
+  closeModal('#modal-help');
 });
 
 /* ---------- 启动 ---------- */

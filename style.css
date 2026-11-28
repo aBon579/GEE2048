@@ -195,14 +195,21 @@ body.mode-mobile  #ui-mobile  { display: block; }
 .btn-big { font-size: 18px; padding: 13px 42px; border-radius: 16px; animation: pulse 1.8s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 .splash-tip { margin-top: 16px; font-size: 12px; color: #b48ba0; }
+.splash-by { margin-top: 6px; font-size: 12px; color: #c79aae; }
+
+/* ========== 页脚署名 ========== */
+.site-footer { text-align: center; font-size: 12px; color: #c79aae; padding: 8px 0 26px; }
+#ui-mobile .site-footer { padding: 4px 0 calc(22px + env(safe-area-inset-bottom)); }
 
 /* ========== 弹层 ========== */
 .modal {
   position: fixed; inset: 0; z-index: 60; padding: 20px;
   display: flex; align-items: center; justify-content: center;
   background: rgba(90, 45, 70, .5);
+  opacity: 0; visibility: hidden;
+  transition: opacity .22s ease, visibility 0s linear .22s;
 }
-.modal[hidden] { display: none; }
+.modal.open { opacity: 1; visibility: visible; transition: opacity .22s ease; }
 .modal-card {
   background: #fffdfa; border-radius: 18px; padding: 22px;
   max-width: 420px; width: 100%; max-height: 86vh; overflow: auto;
